@@ -43,8 +43,14 @@ In your download data you should have several different kind of calibration and 
 
 Where the two must useful columns are the first one, the *HIERARCH ESO DPR TYPE*, and the last one, the *HIERARCH ESO DET READ CURNAME*. The first column identifies what type or raw calibration file we have, and the "READ CURNAME" tells us the readout mode used. There are two readout modes: SCI1.0 mode. This one is always used without binning during observation. And FAST readout mode with a 1x4 binning, only used in engineering mode. One have to be careful to only work with the same (or compatible) instrument configuration. 
 
-In this particular case we see that we have 5 types of raw calibration files: BIAS, FLAT, ARC SKYFLAT and STD are raw calibration files. The [Data Processing and Quality Control](http://www.eso.org/observing/dfo/quality/MUSE/pipeline/pipe_calib.html) has some information and examples for each of the types of calibration data. 
- 
+In this particular case we see that we have 5 types of raw calibration files: BIAS, FLAT, ARC SKYFLAT and STD are raw calibration files. Each instrument has dedicated Quality Control web pages linked from: www.eso.org/qc . 
+and the [Data Processing and Quality Control](http://www.eso.org/observing/dfo/quality/MUSE/pipeline/pipe_calib.html) has some information and examples for each of the types of calibration data.  One useful thing to remember is the number of items per set. This will get put create your input files (set-of-frames) for the EsoReX recipes. For example, a set of three arc-lamp frames (one lamp each) repeated 5 times (5x3) is required to create wavelenght solution, and normally 11 input BIAS, and FLAT frames are combined to create the master bias and flat fits. 
+
+In addition to the calibration files that can be download from the ESO Archive, there are some static calibrations files, like bad pixel table and sky lines, that are needed in the process. This is found in the folder where the muse reduction software was installed or it also can be download from the ESO website from the [VLT Instrument Pipelines](http://www.eso.org/sci/software/pipelines/). 
+
+# Data Reduction
+
+Now that we have all the calibration data and the object observations we can begin the data reduction. Each subsequent page of this wiki will try to explain in detail each of the individual steps taken for this. 
 
 
 
