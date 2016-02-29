@@ -13,7 +13,7 @@ There are also some publicly available processed data from MUSE. These can be do
 
 # Understanding the Data
 
-An example file download from the catalog is *MUSE.2014-07-27T03:31:23.279.fits.fz*. There are a few things to know by looking at the file name. The first thing is the extension *.fz*. 
+An example file download from the catalog is *MUSE.2014-07-27T03:31:23.279.fits.fz*. There are a few things to note by looking at the file name. The first thing is the extension *.fz*. 
 
 MUSE raw data download from the online catalog is [tile compressed](http://archive.noao.edu/doc/SDM_fpack_usernotes.html). The extension for a tile compressed fits is *.fz*. It can be unpack with the tool [funpack](https://heasarc.gsfc.nasa.gov/fitsio/fpack/). As stated on the MUSE Pipeline User Manual, there is no need to unpack if the reducing of the data is done calling EsoRex from the command line or a script.  Also there is no problem importing them with *astropy.io.fits* or [ds9](http://ds9.si.edu/site/Home.html). From the [astropy documentation](http://docs.astropy.org/en/stable/io/fits/usage/unfamiliar.html#astropy-io-fits-compressedimagedata) 
 
@@ -31,16 +31,19 @@ file.info()
 
 The last line is to summarize the content of the opened FITS file. If we do that we notice that the raw data consist of 24 FITS extensions with data for each of the individual [Integral Field Units (IFUs)](https://www.eso.org/sci/facilities/paranal/instruments/muse/inst.html), and a primary Header/Data Unit (HDU) containing just keywords. The primary HDU contains more than 700 lines, some keywords being more useful than others in the data reduction process. For my own work I wrote the python srcipt [seetype](https://github.com/manuelmarcano22/muse2016/blob/master/scripts/2014-07-27/executables/seetype.py) that creates what I called a mastersof (sof=set-of-frames). The *mastersof.txt* is just a text file with the full path of all the *.fz* files in a given folders with what I have found to be the most useful keywords. That is: "Observation category", "Observation type", "Instrument mode used" and "Pointing" (if it is am object observation). The file is sorted by observation time and then category. This gives you a quick summary of the data available to process for that night. An example can be found in the folder *products* for one of the observation nights (for example, see the one for night [2014-07-27](https://github.com/manuelmarcano22/muse2016/blob/master/scripts/2014-07-27/products/mastersof.txt)).
 
-By looking at the tag in the header *HIERARCH ESO DPR TYPE* you can see 
+In your download data you should have several different kind of calibration and observation data. You can examine this by looking at the tag in the header *HIERARCH ESO DPR TYPE*. For my data an extract of the mastersof.txt with information about the files looked something like this:
 
->- /mnt/data/MUSE/2014-07-27/MUSE.2014-07-26T12:49:07.075.fits.fz FLAT # WFM-NOAO-N Calibrations 2014-07-26T12:49:07.074 9.98 SCI1.0
->- /mnt/data/MUSE/2014-07-27/MUSE.2014-07-26T14:36:34.398.fits.fz FLAT # WFM-NOAO-N Calibrations 2014-07-26T14:36:34.397 10.13 FAST
->- /mnt/data/MUSE/2014-07-27/MUSE.2014-07-26T14:26:30.597.fits.fz BIAS # WFM-NOAO-N Calibrations 2014-07-26T14:26:30.597 10.1 FAST
->- /mnt/data/MUSE/2014-07-27/MUSE.2014-07-27T00:03:17.512.fits.fz STD # WFM-NOAO-E EG274-E-std 2014-07-27T00:03:17.512 10.82 SCI1.0 16:23:34.5 RA -39:13:47.4 DEC (J2000)
->- /mnt/data/MUSE/2014-07-27/MUSE.2014-07-27T01:59:00.480.fits.fz OBJECT # WFM-NOAO-N NGC6397-center-cross 2014-07-27T01:59:00.480 10.77 SCI1.0 17:40:42.0 RA -53:40:27.5 DEC (J2000)
->- /mnt/data/MUSE/2014-07-27/MUSE.2014-07-27T22:15:04.793.fits.fz SKYFLAT # WFM-NOAO-N Twilight-N 2014-07-27T22:15:04.792 11.22 SCI1.0
->- /mnt/data/MUSE/2014-07-27/MUSE.2014-07-26T13:47:23.974.fits.fz ARC # WFM-NOAO-E Calibrations 2014-07-26T13:47:23.973 10.09 SCI1.0
+>- MUSE.2014-07-26T14:26:30.597.fits.fz BIAS # WFM-NOAO-N Calibrations 2014-07-26T14:26:30.597 10.1 FAST
+>- MUSE.2014-07-26T12:49:07.075.fits.fz FLAT # WFM-NOAO-N Calibrations 2014-07-26T12:49:07.074 9.98 SCI1.0
+>- MUSE.2014-07-26T14:36:34.398.fits.fz FLAT # WFM-NOAO-N Calibrations 2014-07-26T14:36:34.397 10.13 FAST
+>- MUSE.2014-07-26T13:47:23.974.fits.fz ARC # WFM-NOAO-E Calibrations 2014-07-26T13:47:23.973 10.09 SCI1.0
+>- MUSE.2014-07-27T22:15:04.793.fits.fz SKYFLAT # WFM-NOAO-N Twilight-N 2014-07-27T22:15:04.792 11.22 SCI1.0
+>- MUSE.2014-07-27T00:03:17.512.fits.fz STD # WFM-NOAO-E EG274-E-std 2014-07-27T00:03:17.512 10.82 SCI1.0 16:23:34.5 RA -39:13:47.4 DEC (J2000)
+>- MUSE.2014-07-27T01:59:00.480.fits.fz OBJECT # WFM-NOAO-N NGC6397-center-cross 2014-07-27T01:59:00.480 10.77 SCI1.0 17:40:42.0 RA -53:40:27.5 DEC (J2000)
 
+Where the two must useful columns are the first one, the *HIERARCH ESO DPR TYPE*, and the last one, the *HIERARCH ESO DET READ CURNAME*. The first column identifies what type or raw calibration file we have, and the "READ CURNAME" tells us the readout mode used. There are two readout modes: SCI1.0 mode. This one is always used without binning during observation. And FAST readout mode with a 1x4 binning, only used in engineering mode. One have to be careful to only work with the same (or compatible) instrument configuration. 
+
+In this particular case we see that we have 5 types of raw calibration files: BIAS, FLAT, ARC SKYFLAT and STD are raw calibration files. The [Data Processing and Quality Control](http://www.eso.org/observing/dfo/quality/MUSE/pipeline/pipe_calib.html) has some information and examples for each of the types of calibration data. 
  
 
 
@@ -67,7 +70,6 @@ Kamann S, Husser T-O, Brinchmann J, Emsellem E, Weilbacher PM, Wisotzki L, et al
 [@musecluster1]: http://dx.doi.org/10.1002/aris.201 "Husser T-O, Kamann S, Dreizler S, Wendt M, Wulff N, Bacon R, et al. MUSE crowded field 3D spectroscopy of over 12,000 stars in the globular cluster NGC 6397 - I. The first comprehensive spectroscopic HRD of a globular cluster. ArXiv e-prints [Internet]. 2016 Feb 1 [cited 2016 Feb 23];1602:arXiv:1602.01649. Available from: http://adsabs.harvard.edu/abs/2016arXiv160201649H"
 
 [@musecluster2]: http://adsabs.harvard.edu/abs/2016arXiv160201643K "Kamann S, Husser T-O, Brinchmann J, Emsellem E, Weilbacher PM, Wisotzki L, et al. MUSE crowded field 3D spectroscopy of over 12,000 stars in the globular cluster NGC 6397 - II. Probing the internal dynamics and the presence of a central black hole. ArXiv e-prints [Internet]. 2016 Feb 1 [cited 2016 Feb 23];1602:arXiv:1602.01643. Available from: http://adsabs.harvard.edu/abs/2016arXiv160201643K"
-
 
 
 
