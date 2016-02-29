@@ -1,3 +1,5 @@
+# Getting the data
+
 ## ESO Science Archive Facility (Raw Data)
 
 MUSE data can be download directly from the [ESO Science Archive Facility](http://archive.eso.org/cms.html). Browsing the archive does not require authentication, but to request and download data you have to log in to the [ESO User Portal](http://www.eso.org/UserPortal/). The ESO Archive Query Form can be found [here], but there also exist an specific [MUSE Query Form](http://archive.eso.org/wdb/wdb/eso/muse/form). Here you can access raw data performed with MUSE since 2014. Not that not all data displayed in the query results are publicly available. As stated in the [Data Access Policy website](http://archive.eso.org/cms/eso-data-access-policy.html)
@@ -9,7 +11,12 @@ MUSE data can be download directly from the [ESO Science Archive Facility](http:
 There are also some publicly available processed data from MUSE. These can be download from the [MUSE Science Web Service](http://muse-vlt.eu/science/) in the [data release](http://muse-vlt.eu/science/data-releases/) page. For example, for the globular cluster NGC 6397 you can find a fits containing 14271 spectra (all the spectra from the globular cluster with a signal-to-noise ratio). For more details see [Husser et al. (2016)][@musecluster1] and [Kamann et al. (2016)][@musecluster2].
 
 
-## Understanding the Data
+# Understanding the Data
+
+MUSE raw data download from the online catalog is [tile compressed](http://archive.noao.edu/doc/SDM_fpack_usernotes.html). The extension for a tile compressed fits is *.fz*.
+
+### Raw data
+
 
 
 
