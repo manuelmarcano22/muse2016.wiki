@@ -15,7 +15,6 @@ There are also some publicly available processed data from MUSE. These can be do
 
 MUSE raw data download from the online catalog is [tile compressed](http://archive.noao.edu/doc/SDM_fpack_usernotes.html). The extension for a tile compressed fits is *.fz*.
 
-### Raw data
 
 
 
